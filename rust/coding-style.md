@@ -788,6 +788,35 @@ struct Task { /* ... */ }  // internal, shortened from SqsListenerTask
 use ingestion_job::SqsListener;
 ```
 
+## `use` declarations inside functions
+
+Put `use` declarations at the top of the module (or of the `mod tests` block) by default. A `use`
+inside a function body is the exception. Write one only when the function names the imported items
+**more than once** and nothing else in the module needs them. For example, a function that matches
+on many variants of a foreign enum, or a trait imported only for its methods in one function.
+
+Don't add a function-scope `use` for a symbol the function names only once: it adds a line without
+shortening anything. Import the symbol at the top of the module like any other. Write the full path
+at the use site instead only when the name would clash with, or be mistaken for, another symbol in
+the module (e.g. `std::fmt::Result`).
+
+```rust
+// Bad: a function-scope `use` for a single use
+async fn wait_for_ready(..) {
+    use tokio::time::Instant;
+    let deadline = Instant::now() + timeout;
+    ...
+}
+
+// Good: imported at the top of the module
+use tokio::time::Instant;
+
+async fn wait_for_ready(..) {
+    let deadline = Instant::now() + timeout;
+    ...
+}
+```
+
 ## Dedicated error files
 
 For components with multiple error types, create a dedicated `error.rs` module rather than defining

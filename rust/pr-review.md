@@ -555,7 +555,7 @@ to. The following are some guidelines:
     path? Unrelated test infra left alone? Does every new test cover the code's own logic, rather
     than derived, `serde`, or third-party behavior? Is each behavior tested once, in the module that
     defines it, without test-only seams in production code?
-15. **Formatting**: Blank line before docstring blocks? Use `import` at function scope when the
-    import is local to one function?
+15. **Formatting**: Blank line before docstring blocks? No function-scope `use` for a symbol the
+    function names only once (see `coding-style.md` § `use` declarations inside functions)?
 16. **Struct shape**: No tuple structs, including single-field newtypes? Every field named after
     its type?
