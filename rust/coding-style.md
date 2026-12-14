@@ -318,6 +318,10 @@ single thing it now does, for example `activate_group` -> `create_and_activate_g
 
 * A function whose first parameter is `&T` or `&mut T` belongs on `T` as a method. A free function
   taking a type as its first argument is a method written in the wrong place.
+  * This doesn't apply when `T` is a generic type parameter bounded by a trait (e.g., `&ClpDbType`
+    with `ClpDbType: DatasetLookup`), or `&impl Trait` / `&dyn Trait`. The only method form is a
+    provided method on the trait, which an implementor can override, so the trait can't guarantee
+    the behaviour the function promises. Keep it a free function that's generic over the trait.
 * Constructors are associated functions on the type they construct, including variant constructors:
   `Fixture::new_special()` rather than a free `new_special_fixture()`.
 * Do not take a parameter that can be derived from state the receiver already holds. A count, a
